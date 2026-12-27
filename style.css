@@ -1,0 +1,104 @@
+*{box-sizing:border-box}
+:root{--green:#baff38;--edge:6vw;color-scheme:dark;scroll-behavior:smooth}
+body{background:#030403;color:white;font:16px Arial,Helvetica,sans-serif;margin:0}
+a,button{color:inherit;text-decoration:none}
+button,select{cursor:pointer;font:inherit}
+button{background:none;border:none;display:inline-flex;align-items:center;justify-content:center;font-weight:600;padding:0;transition:.2s}
+button:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid #69abff;outline-offset:5px}
+#top{height:max(760px,min(100svh,75vw));position:relative;isolation:isolate;background:black;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--edge)}
+.orbit{z-index:-2;position:absolute;right:0;bottom:0;width:100%;height:calc(100% - 55px);object-fit:cover;object-position:73% 50%;mask-image:linear-gradient(transparent,black 9%)}
+#top:before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(transparent 69%,#0002 77%,#000b),linear-gradient(90deg,#0006,transparent 60%)}
+header,nav,.brand,.telemetry,footer,.micro,.micro div{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:100px;position:relative;z-index:2}
+.brand{font-size:2rem;letter-spacing:-.075em;font-weight:800;gap:7px}
+.brand svg{width:49px;height:46px;color:var(--green)}
+nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);font-size:.96rem;white-space:nowrap}
+nav a:hover,summary:hover{color:var(--green)}
+.outline,.lime,.black{border-radius:50px;padding:0 29px;height:58px;font-size:1.06rem;letter-spacing:-.03em}
+.outline{border:1px solid #fffa;height:45px;font-size:.95rem;padding:0 23px;background:#0006}
+.outline:hover,.black:hover,.lime:hover{background:white;color:black}
+#menu{display:none}
+.pitch{margin:auto 0;padding:10px 0 3.5vh}
+.micro,small,#audio{font:500 .81rem 'Courier New',monospace;text-transform:uppercase;letter-spacing:.09em}
+.pitch .micro,small,span,em{color:var(--green)}
+.pitch .micro{gap:12px;letter-spacing:.16em}
+i{width:8px;height:8px;background:var(--green);border-radius:100%;box-shadow:0 0 14px #abff35}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(7rem,min(11.5vw,17.6vh),14rem);line-height:.86;letter-spacing:-.073em;margin:.19em 0 .2em -.055em}
+p{font-size:clamp(1.1rem,1.5vw,1.5rem);line-height:1.45;letter-spacing:-.02em;color:#d9dcdf;margin:0 0 1.25em;text-wrap:pretty}
+.pitch p{max-width:21em;font-size:clamp(1.18rem,1.6vw,1.65rem);color:#efefef;margin-bottom:1.55em}
+.lime{background:var(--green);color:#040704;gap:12px}
+.lime svg,.telemetry svg{width:22px;height:22px}
+.telemetry{gap:2.3vw;height:86px;color:#ddd;letter-spacing:.05em;text-shadow:0 1px 4px #000}
+.telemetry svg{margin-right:12px;color:var(--green)}
+b{color:white}
+#audio{margin-left:auto;gap:12px;color:white;height:44px}
+em{font:.9rem monospace;letter-spacing:1px}
+.pad{padding:9vw var(--edge);border-top:1px solid #fff2}
+.split{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:7vw}
+#science img{width:100%;border-radius:16px}
+h2{font-size:clamp(3rem,5.7vw,8rem);line-height:.96;letter-spacing:-.075em;margin:.34em 0 .5em}
+details{border-top:1px solid #ffffff40}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:24px 0;font-size:clamp(1.15rem,1.55vw,1.7rem);letter-spacing:-.035em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:1.6rem monospace;color:var(--green)}
+details[open] summary:after{content:'−'}
+details p{font-size:1.1rem;color:#bfc3bf;line-height:1.6}
+#delivery{background:var(--green);color:black}
+#delivery p,#delivery small{color:#101504}
+.black{background:black;color:white}
+#faq{align-items:start}
+#investors{background:linear-gradient(90deg,#000 15%,#000b 50%,#0001),url(orbit.jpg) center bottom/cover}
+#investors details{max-width:590px;background:#000b;padding:0 15px;display:flow-root}
+footer{padding:40px var(--edge);gap:30px;color:#aaa;font-size:.85rem;line-height:1.5}
+footer a{color:white}
+dialog{border:1px solid #444;border-radius:20px;padding:38px;background:#10120f;width:min(470px,92vw)}
+dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+#close{position:absolute;top:12px;right:12px;width:44px;height:44px;font-size:1.7rem}
+dialog h2{font-size:3rem;margin:30px 0}
+select{width:100%;display:block;padding:16px;border-radius:8px;background:#232622;margin:12px 0 22px}
+dialog p{font-size:1.07rem;margin:18px 0}
+@media(max-aspect-ratio:6/5) and (min-width:801px){.orbit{height:82%;object-position:61% 50%}.pitch p{max-width:39vw}h1{font-size:11vw}}
+@media(max-width:900px){nav{gap:2vw}.telemetry{font-size:.75rem}}
+@media(max-width:800px){
+#top{height:auto;min-height:100svh}
+header{height:76px}
+.brand{font-size:1.6rem;gap:4px}.brand svg{width:38px}
+.outline{margin-left:auto;height:39px;font-size:.86rem;padding:0 15px}
+#menu{display:block;margin-left:16px;font-size:1.35rem}
+nav{display:none;top:68px;background:#111;border:1px solid #444;padding:22px;width:100%;border-radius:12px}
+nav.show{display:grid;gap:0}nav a{padding:12px}
+.pitch{padding:5vh 0 74vw}
+.pitch p{font-size:1.1rem;max-width:22em;margin-bottom:22px}
+h1{font-size:min(21vw,7.7rem);margin:.24em 0 .28em -.04em}
+.orbit{height:83vw;width:148vw;max-width:none;bottom:0;right:-4vw;mask-image:linear-gradient(transparent,black 14%)}
+.lime,.black{height:50px;font-size:1rem;padding:0 24px}
+.telemetry{height:62px}.telemetry div:nth-child(n+2){display:none}
+#top:before{background:linear-gradient(transparent 86%,#000a)}
+.split{grid-template-columns:1fr;gap:26px}
+.pad{padding-block:70px}
+#science img{max-height:70vw;object-fit:cover}
+h2{margin-bottom:.3em}
+footer{align-items:start;flex-direction:column}
+#investors{background-position:65% center}
+dialog{padding:28px 22px}
+}
+@media(max-width:360px){.brand{font-size:1.35rem}.brand svg{width:30px}#menu{margin-left:9px}.telemetry,#audio{font-size:.7rem;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}button{transition:none}}
+.region{display:flex;align-items:center;gap:8px}
+.region input{width:18px;height:18px;accent-color:var(--green);margin:0}
+dialog .hint,#info{font-size:.88rem;color:#bfc3bf;margin:7px 0 22px}
+dialog.flying{width:min(760px,95vw,108vh);padding:23px}
+.flying h2{display:none}
+canvas,progress{display:block;width:100%}
+canvas{margin-top:18px;border-radius:10px 10px 0 0}
+progress{accent-color:var(--green);height:5px;border:0}
+progress::-webkit-progress-bar{background:#303432}
+progress::-webkit-progress-value{background:var(--green)}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+#stage{font-size:1.2rem;letter-spacing:-.03em}
+#info{margin:5px 0;min-height:1.2em}
+#skip{border:1px solid #888;border-radius:30px;padding:10px 16px;font-size:.95rem}
+@media(max-width:550px){dialog.flying{padding:20px 12px}#stage{font-size:1.04rem}}
